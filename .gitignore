@@ -1,0 +1,5 @@
+__pycache__/
+data/events-cache.json
+data/*.tmp
+raw/
+_site/

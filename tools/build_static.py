@@ -1,0 +1,66 @@
+"""Build the static website: fetch every source, write _site/ (public/ + data/events.json).
+
+    python tools/build_static.py [--previous https://<user>.github.io/<repo>/data/events.json]
+
+Used by the GitHub Actions workflow every 6 hours. With --previous, a source that fails this time
+keeps the events it had in the last published copy, so the live site never loses data.
+"""
+import argparse
+import json
+import logging
+import shutil
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from fitmap import store as store_mod  # noqa: E402
+from fitmap.sources import ALL  # noqa: E402
+
+SITE = ROOT / "_site"
+
+
+def seed_from_previous(url):
+    """Turn the last published snapshot back into per-source cache entries (as fallbacks)."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "FitMapIndia-build"})
+        snap = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+    except Exception as e:
+        logging.warning("no previous snapshot (%s) - starting fresh", e)
+        return
+    per = {}
+    for e in snap.get("events", []):
+        per.setdefault(e["source"], []).append(e)
+    cache = {"sources": {s.NAME: {"ok": True, "fetchedAt": 0, "events": per.get(s.NAME, []), "error": ""} for s in ALL}}
+    store_mod.CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    logging.info("seeded fallbacks from previous snapshot: %d events", len(snap.get("events", [])))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--previous", help="URL of the currently published data/events.json")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.previous:
+        seed_from_previous(args.previous)
+
+    st = store_mod.Store()
+    st.refresh(force=True)
+    snap = st.snapshot()
+    snap["refreshing"] = False
+    failed = [s["id"] for s in snap["sources"] if s["ok"] is False]
+    if not snap["events"]:
+        sys.exit("no events at all - refusing to publish an empty site")
+
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    shutil.copytree(ROOT / "public", SITE)
+    (SITE / "data" / "events.json").write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")     # serve files as they are
+    logging.info("built %s: %d events, failed sources: %s", SITE, len(snap["events"]), failed or "none")
+
+
+if __name__ == "__main__":
+    main()

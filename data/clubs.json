@@ -1,0 +1,383 @@
+{
+ "about": "Directory of local fitness clubs shown in the app's Clubs view. Every club needs a working public link (website, Meetup, Strava, Facebook/Instagram page) - never a person's phone number. sport: running | cycling | triathlon | swimming | walking | other. Clubs with a calendar feed go in club-calendars.json instead (they are listed automatically, with their upcoming sessions). Audax brevet clubs are added automatically from the AIR calendar.",
+ "clubs": [
+  {
+   "name": "Bangluru Cycling Club",
+   "sport": "cycling",
+   "city": "Bangalore",
+   "url": "https://www.facebook.com/groups/735108077427124/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Whitefield Cycling Club",
+   "sport": "cycling",
+   "city": "Bangalore",
+   "url": "https://www.facebook.com/groups/whitefieldcycling/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Mizoram on Two Wheels",
+   "sport": "cycling",
+   "city": "Aizawl",
+   "url": "https://www.facebook.com/MizoramOn2W/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Ajmer Cycling Club",
+   "sport": "cycling",
+   "city": "Ajmer",
+   "url": "https://www.facebook.com/ajmercyclingcommunity/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Akola Cyclist",
+   "sport": "cycling",
+   "city": "Akola",
+   "url": "https://www.instagram.com/akolacyclists/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Ride2Breathe",
+   "sport": "cycling",
+   "city": "Kolkata",
+   "url": "https://www.facebook.com/groups/ride2breathe/about/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Kolkata Cycle Samaaj",
+   "sport": "cycling",
+   "city": "Kolkata",
+   "url": "https://www.facebook.com/kolkatacyclesamaj/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Cycling Club of Surat",
+   "sport": "cycling",
+   "city": "Surat",
+   "url": "https://www.facebook.com/groups/1696810680533097/about/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Surat Bicycle Meetup",
+   "sport": "cycling",
+   "city": "Surat",
+   "url": "https://www.meetup.com/Surat-bicycle-Meetup/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Simbalian Cycling Community",
+   "sport": "cycling",
+   "city": "Surat",
+   "url": "https://www.simbalian.org/about-us/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Pune Cyclers Club",
+   "sport": "cycling",
+   "city": "Pune",
+   "url": "https://www.facebook.com/punecyclersclub/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Pune Randonneurs",
+   "sport": "cycling",
+   "city": "Pune",
+   "url": "https://www.facebook.com/groups/296565847020810/about/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Cycloshot Tribe",
+   "sport": "cycling",
+   "city": "Jaipur",
+   "url": "https://www.facebook.com/cycloshottribe/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Cawanpur Riders",
+   "sport": "cycling",
+   "city": "Kanpur",
+   "url": "https://www.facebook.com/CawnRiders/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Bicycling Socity, IIT Kanpur",
+   "sport": "cycling",
+   "city": "Kanpur",
+   "url": "https://www.facebook.com/bicyclingsocietyiitk/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Nagpur Cyclist",
+   "sport": "cycling",
+   "city": "Nagpur",
+   "url": "https://www.strava.com/clubs/nagpur-cyclists-151272/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Indore Cycling Club",
+   "sport": "cycling",
+   "city": "Indore",
+   "url": "https://www.facebook.com/Indore-cycling-Group-503222376526585/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Thane Cycling Club",
+   "sport": "cycling",
+   "city": "Thane",
+   "url": "https://www.facebook.com/groups/152920208149020/about/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Wheel & Barrels Cycling Club",
+   "sport": "cycling",
+   "city": "Thane",
+   "url": "https://facebook.com/wheelsandbarrels/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Patna Cycling Club",
+   "sport": "cycling",
+   "city": "Patna",
+   "url": "https://www.facebook.com/Patna-Cycling-Club-1555801824636307/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "The Cycling Club of Baroda",
+   "sport": "cycling",
+   "city": "Vadodara",
+   "url": "https://www.cyclingbaroda.com/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Ludhiana Bicycle Club",
+   "sport": "cycling",
+   "city": "Ludhiana",
+   "url": "https://www.facebook.com/2017lbc/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Ludhiana Pedallers Club",
+   "sport": "cycling",
+   "city": "Ludhiana",
+   "url": "https://www.facebook.com/officialLPcycling/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Agra Cycling Club",
+   "sport": "cycling",
+   "city": "Agra",
+   "url": "https://www.facebook.com/agracyclingclub/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Agra Cyclist",
+   "sport": "cycling",
+   "city": "Agra",
+   "url": "https://www.facebook.com/agra.cyclist/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Coimbatore",
+   "sport": "cycling",
+   "city": "Coimbatore",
+   "url": "https://www.facebook.com/groups/327903587325562/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Nashik Cyclist & Cycling Group",
+   "sport": "cycling",
+   "city": "Nashik",
+   "url": "https://www.facebook.com/groups/277628702665348/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Ranchi Cycling Club",
+   "sport": "cycling",
+   "city": "Ranchi",
+   "url": "https://www.facebook.com/ranchicycling/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Team Audacity Cycling",
+   "sport": "cycling",
+   "city": "Faridabad",
+   "url": "https://www.facebook.com/audacity.riders/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Faridabad Cycling Community",
+   "sport": "cycling",
+   "city": "Faridabad",
+   "url": "https://www.strava.com/clubs/436414/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Rajkot Cycling Club",
+   "sport": "cycling",
+   "city": "Rajkot",
+   "url": "https://facebook.com/RajkotCycleClub/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Vasai Virar Cyclist Network",
+   "sport": "cycling",
+   "city": "Vasai Virar",
+   "url": "https://www.facebook.com/groups/vasaivirarcyclistsnetwork/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Srinagar cycling club",
+   "sport": "cycling",
+   "city": "Srinagar",
+   "url": "https://www.facebook.com/Srinagarcyclingclub/",
+   "kind": "Cycling group",
+   "source": "https://omobikes.com/pages/india-bicycle-community-rides-calendar",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Hyderabad Runners",
+   "sport": "running",
+   "city": "Hyderabad",
+   "url": "https://hyderabadrunners.com/",
+   "kind": "Running club (runs the Hyderabad Marathon)",
+   "source": "https://hyderabadrunners.com/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Runner's High",
+   "sport": "running",
+   "city": "Bengaluru",
+   "url": "https://www.runnershigh.in/",
+   "kind": "Running coaching group",
+   "source": "https://www.runnershigh.in/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Running and Living (Pune)",
+   "sport": "running",
+   "city": "Pune",
+   "url": "https://groups.google.com/g/runningandlivingpune",
+   "kind": "Runners' discussion group",
+   "source": "https://groups.google.com/g/runningandlivingpune",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Run Hyderabad",
+   "sport": "running",
+   "city": "Hyderabad",
+   "url": "https://www.meetup.com/run-hyderabad/",
+   "kind": "Running group",
+   "source": "https://www.meetup.com/run-hyderabad/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Bangalore Cyclists Group",
+   "sport": "cycling",
+   "city": "Bengaluru",
+   "url": "https://www.meetup.com/bangalorecyclistsgroup/",
+   "kind": "Cycling group (free rides)",
+   "source": "https://www.meetup.com/bangalorecyclistsgroup/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Giant Starkenn Cycling World (GSCW)",
+   "sport": "cycling",
+   "city": "Pune",
+   "url": "https://www.strava.com/clubs/GSCW",
+   "kind": "Cycling club (Strava)",
+   "source": "https://www.strava.com/clubs/GSCW",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Open Water Swimming Academy",
+   "sport": "swimming",
+   "city": "Mumbai",
+   "url": "https://owsaindia.com/",
+   "kind": "Open-water swimming academy",
+   "source": "https://owsaindia.com/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Tri2Champ",
+   "sport": "triathlon",
+   "city": "Chennai",
+   "url": "https://www.tri2champ.in/",
+   "kind": "Triathlon & sea-swim community (AquaFest)",
+   "source": "https://www.tri2champ.in/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Chennai Trekking Club",
+   "sport": "other",
+   "city": "Chennai",
+   "url": "https://www.chennaitrekkers.org/",
+   "kind": "Outdoor club (treks, trail runs, triathlons)",
+   "source": "https://www.chennaitrekkers.org/",
+   "checked": "2026-12-25"
+  }
+ ]
+}

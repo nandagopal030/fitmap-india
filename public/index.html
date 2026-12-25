@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitMap India · running, cycling & triathlon events</title>
+  <meta name="description" content="Live map of marathons, ultras, brevets, triathlons and fitness events across India.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/d3.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="30" height="30">
+      <div><h1>FitMap <span>India</span></h1><p>Every run, ride & tri on one map</p></div>
+    </div>
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="Search events or jump to a city — e.g. Chennai" autocomplete="off" aria-label="Search events or cities">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-right">
+      <span id="updated" class="muted">Loading…</span>
+      <button id="refresh" class="icon-btn" title="Fetch all sources again" aria-label="Refresh sources">⟳</button>
+      <button id="theme" class="icon-btn" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="rail" aria-label="Filters">
+      <section>
+        <h3>Sport</h3>
+        <div id="sport-chips" class="chips"></div>
+      </section>
+      <section class="events-only">
+        <h3>When</h3>
+        <div id="when" class="seg-ctl" role="group" aria-label="Date range">
+          <button data-when="30">30 days</button><button data-when="90">3 months</button><button data-when="all" title="Every upcoming event">All</button>
+        </div>
+        <label class="check"><input id="tba" type="checkbox"> Include “date to be announced”</label>
+      </section>
+      <section class="events-only">
+        <h3>Event type <button id="clear" class="link" hidden>Clear filters</button></h3>
+        <div id="tag-chips" class="chips"></div>
+      </section>
+      <section class="sources-box">
+        <h3>Live sources</h3>
+        <ul id="sources"></ul>
+        <p class="fine">Dates and fees change — always confirm on the organiser’s page before you register.
+          Map: geoBoundaries / DataMeet (CC BY 2.5 IN). Places: GeoNames (CC BY 4.0).</p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-bar">
+        <div id="layer" class="seg-ctl layer" role="group" aria-label="Show on the map">
+          <button data-layer="events" aria-pressed="true">📅 Events</button><button data-layer="clubs">🤝 Clubs</button>
+        </div>
+        <div id="count" class="count" aria-live="polite"></div>
+        <div id="mode" class="seg-ctl small" role="group" aria-label="Map colours">
+          <button data-mode="colour" aria-pressed="true">States</button><button data-mode="heat">Heat</button>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" role="img" aria-label="Map of India; states and city bubbles are clickable"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div class="zoom-ctl">
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+          <button id="zoom-home" aria-label="Show all of India" title="All of India">⌂</button>
+        </div>
+        <div id="heat-legend" class="heat-legend" hidden>
+          <span>0</span><i></i><span class="max"></span><em>events per state</em>
+        </div>
+        <div id="loading" class="loading"><div class="spinner"></div><p>Loading India’s event calendar…</p></div>
+      </div>
+      <div class="timeline-wrap events-only">
+        <div class="tl-head"><b>Events by month</b><span class="muted">tap a month to filter</span></div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" aria-label="Event details">
+      <div class="panel-head"></div>
+      <div class="panel-body"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

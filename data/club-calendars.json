@@ -1,0 +1,322 @@
+{
+  "about": "Public calendar feeds of clubs. Add a club by adding its iCal link: Meetup group -> https://www.meetup.com/<group>/events/ical/ ; Luma calendar -> https://api.lu.ma/ics/get?entity=calendar&id=cal-XXXX ; a public Google Calendar -> its 'Public address in iCal format'. sport: running | cycling | triathlon | swimming | walking | other. Set \"on\": false to pause a club.",
+  "clubs": [
+    {
+      "name": "Hyderabad Bicycling Club",
+      "ics": "https://www.meetup.com/HyderabadBicyclingClub/events/ical/",
+      "page": "https://www.meetup.com/HyderabadBicyclingClub/",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "sport": "cycling",
+      "tags": [
+        "free"
+      ],
+      "note": "Free to attend (per the club's Meetup page) - RSVP there"
+    },
+    {
+      "name": "West Delhi Cycling Club",
+      "ics": "https://www.meetup.com/West-Delhi-Cycling-Club/events/ical/",
+      "page": "https://www.meetup.com/West-Delhi-Cycling-Club/",
+      "city": "Delhi",
+      "state": "Delhi",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Banashankari Cycling Club",
+      "ics": "https://www.meetup.com/Banashankari-Cycling/events/ical/",
+      "page": "https://www.meetup.com/Banashankari-Cycling/",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Pune Running Group",
+      "ics": "https://www.meetup.com/pune-running-group/events/ical/",
+      "page": "https://www.meetup.com/pune-running-group/",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Pune Bodyweight Fitness",
+      "ics": "https://www.meetup.com/Pune-Bodyweight-Fitness-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Pune-Bodyweight-Fitness-Meetup/",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "sport": "running",
+      "tags": [
+        "training"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Pune 300+ Group Fitness",
+      "ics": "https://www.meetup.com/pune-300-group-fitness-meetup/events/ical/",
+      "page": "https://www.meetup.com/pune-300-group-fitness-meetup/",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "sport": "other",
+      "tags": [
+        "training",
+        "women"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Habsiguda Fitness Group",
+      "ics": "https://www.meetup.com/habsiguda-fitness-group/events/ical/",
+      "page": "https://www.meetup.com/habsiguda-fitness-group/",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "sport": "walking",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Founders Running Club Bangalore",
+      "ics": "https://www.meetup.com/founders-running-club-bangalore/events/ical/",
+      "page": "https://www.meetup.com/founders-running-club-bangalore/",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sport": "running",
+      "tags": [],
+      "note": "Club run - members approve sign-ups"
+    },
+    {
+      "name": "Founders Running Club Mumbai",
+      "ics": "https://www.meetup.com/founders-running-club-mumbai/events/ical/",
+      "page": "https://www.meetup.com/founders-running-club-mumbai/",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sport": "running",
+      "tags": [],
+      "note": "Club run - members approve sign-ups"
+    },
+    {
+      "name": "Founders Running Club Surat",
+      "ics": "https://www.meetup.com/founders-running-club-surat/events/ical/",
+      "page": "https://www.meetup.com/founders-running-club-surat/",
+      "city": "Surat",
+      "state": "Gujarat",
+      "sport": "running",
+      "tags": [],
+      "note": "Club run - members approve sign-ups"
+    },
+    {
+      "name": "Chennai Swimmers, Cyclists and Runners",
+      "ics": "https://www.meetup.com/Chennai-Swimmers-Cyclists-and-Runners-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Chennai-Swimmers-Cyclists-and-Runners-Meetup/",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "sport": "swimming",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Bangalore Triathlon India",
+      "ics": "https://www.meetup.com/Bangalore-Triathlon-India-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Bangalore-Triathlon-India-Meetup/",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sport": "triathlon",
+      "tags": [
+        "training"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Delhi Triathlon Training",
+      "ics": "https://www.meetup.com/Delhi-Triathlon-Training-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Delhi-Triathlon-Training-Meetup/",
+      "city": "Delhi",
+      "state": "Delhi",
+      "sport": "triathlon",
+      "tags": [
+        "training"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Gurgaon Swimming Enthusiasts",
+      "ics": "https://www.meetup.com/gurgaon-swimming-enthusiast/events/ical/",
+      "page": "https://www.meetup.com/gurgaon-swimming-enthusiast/",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "sport": "swimming",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Indiranagar Running",
+      "ics": "https://www.meetup.com/Indiranagar-Running-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Indiranagar-Running-Meetup/",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Bengaluru Outdoor Fitness Training",
+      "ics": "https://www.meetup.com/bengaluru-outdoor-fitness-training-meetup-group/events/ical/",
+      "page": "https://www.meetup.com/bengaluru-outdoor-fitness-training-meetup-group/",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sport": "other",
+      "tags": [
+        "training"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Guwahati Running",
+      "ics": "https://www.meetup.com/guwahati-running-meetup/events/ical/",
+      "page": "https://www.meetup.com/guwahati-running-meetup/",
+      "city": "Guwahati",
+      "state": "Assam",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Newtown Runners Kolkata",
+      "ics": "https://www.meetup.com/Newtown-Runners-Kolkata/events/ical/",
+      "page": "https://www.meetup.com/Newtown-Runners-Kolkata/",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Vizag Runners",
+      "ics": "https://www.meetup.com/Vizag-Runners/events/ical/",
+      "page": "https://www.meetup.com/Vizag-Runners/",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Thrissur Running",
+      "ics": "https://www.meetup.com/thrissur-running-meetup/events/ical/",
+      "page": "https://www.meetup.com/thrissur-running-meetup/",
+      "city": "Thrissur",
+      "state": "Kerala",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Botanical Garden Joggers",
+      "ics": "https://www.meetup.com/Botanical-Garden-Joggers/events/ical/",
+      "page": "https://www.meetup.com/Botanical-Garden-Joggers/",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Chembur Fitness Enthusiasts",
+      "ics": "https://www.meetup.com/chembur-runners/events/ical/",
+      "page": "https://www.meetup.com/chembur-runners/",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sport": "running",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Indore Cycling for Fitness",
+      "ics": "https://www.meetup.com/Indore-Cycling-for-Fitness-Meetup/events/ical/",
+      "page": "https://www.meetup.com/Indore-Cycling-for-Fitness-Meetup/",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Critical Mass Jaipur",
+      "ics": "https://www.meetup.com/jaipur-critical-mass/events/ical/",
+      "page": "https://www.meetup.com/jaipur-critical-mass/",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "sport": "cycling",
+      "tags": [
+        "free"
+      ],
+      "note": "Critical Mass group ride - open to all, free"
+    },
+    {
+      "name": "Navi Mumbai Social Cycling",
+      "ics": "https://www.meetup.com/navi-mumbai-social-cycling-meetup/events/ical/",
+      "page": "https://www.meetup.com/navi-mumbai-social-cycling-meetup/",
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Vadodara Cycling",
+      "ics": "https://www.meetup.com/vadodara-cycling-meetup-group/events/ical/",
+      "page": "https://www.meetup.com/vadodara-cycling-meetup-group/",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "National Cycling, Lucknow",
+      "ics": "https://www.meetup.com/NationalCycling/events/ical/",
+      "page": "https://www.meetup.com/NationalCycling/",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Amaravati Bicycle Club",
+      "ics": "https://www.meetup.com/Amaravati-Bicycle-Club/events/ical/",
+      "page": "https://www.meetup.com/Amaravati-Bicycle-Club/",
+      "city": "Amaravati",
+      "state": "Andhra Pradesh",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Silchar Cycling",
+      "ics": "https://www.meetup.com/silchar-cycling-meetup/events/ical/",
+      "page": "https://www.meetup.com/silchar-cycling-meetup/",
+      "city": "Silchar",
+      "state": "Assam",
+      "sport": "cycling",
+      "tags": [],
+      "note": "Club session - details and RSVP on the group page"
+    },
+    {
+      "name": "Kolkata Fitness",
+      "ics": "https://www.meetup.com/kolkata-fitness-meetup/events/ical/",
+      "page": "https://www.meetup.com/kolkata-fitness-meetup/",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "sport": "other",
+      "tags": [
+        "training"
+      ],
+      "note": "Club session - details and RSVP on the group page"
+    }
+  ]
+}

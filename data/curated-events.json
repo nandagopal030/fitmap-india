@@ -1,0 +1,58 @@
+{
+  "about": "Hand-checked events for sports with no open feed (swimming, triathlon, training camps, free sessions). Add an event only after checking the organiser's own page; put that page in url. date is YYYY-MM-DD, or null if not announced. sport: running | cycling | triathlon | swimming | walking | other. Optional tags: kids, free, training, community, extreme, ironman, women, night, trail. Optional: repeat: \"weekly\" for an event that happens every week from date on; source: the page that confirms the date if it is not the url.",
+  "example": {
+    "name": "Example Open Water Swim 2027",
+    "date": "2027-02-14",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "sport": "swimming",
+    "distances": [
+      "1 km",
+      "3 km"
+    ],
+    "url": "https://organiser-site.example/register",
+    "organiser": "Example Swim Club",
+    "tags": [
+      "kids"
+    ],
+    "checked": "2026-12-25"
+  },
+  "events": [
+    {
+      "name": "IRONMAN 70.3 Chennai",
+      "date": "2027-03-07",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "sport": "triathlon",
+      "distances": [
+        "1.9 km swim",
+        "90 km bike",
+        "21.1 km run"
+      ],
+      "tags": [
+        "ironman"
+      ],
+      "url": "https://endurance.biz/2026/industry-news/ironman-70-3-chennai-expands-triathlon-footprint-in-india/",
+      "note": "Inaugural edition - register on ironman.com (link in the announcement)",
+      "organiser": "IRONMAN",
+      "checked": "2026-12-25"
+    },
+    {
+      "name": "Fit India Sundays on Cycle",
+      "date": "2026-12-27",
+      "repeat": "weekly",
+      "city": "Across India",
+      "sport": "cycling",
+      "tags": [
+        "free",
+        "community",
+        "kids"
+      ],
+      "url": "https://fitindia.gov.in/",
+      "source": "https://newsonair.gov.in/fit-india-sundays-on-cycle-to-mark-100th-edition-across-country-on-november-29/",
+      "note": "Free nationwide ride every Sunday morning (Sports Ministry) - find the venue near you in the Fit India app",
+      "organiser": "Ministry of Youth Affairs & Sports / SAI",
+      "checked": "2026-12-25"
+    }
+  ]
+}
