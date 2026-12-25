@@ -23,6 +23,8 @@ export function createMap(svgEl, tooltipEl, { onState, onCity, onBackground }) {
   const rr = (d) => radius(d.events.length) / Math.pow(k, 0.75);
 
   const zoom = d3.zoom()
+    // touch: one finger scrolls the page, two fingers pan/pinch the map (taps still select)
+    .filter((ev) => (ev.type.startsWith("touch") ? ev.touches.length > 1 : (!ev.ctrlKey || ev.type === "wheel") && !ev.button))
     .scaleExtent([1, MAX_ZOOM])
     .on("zoom", (ev) => {
       root.attr("transform", ev.transform);

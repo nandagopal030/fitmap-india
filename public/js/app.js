@@ -203,6 +203,13 @@ function go({ state = null, city = null, cityName = null } = {}, { animate = tru
     if (location.hash !== h) history.replaceState(null, "", h);
   }
   document.body.classList.toggle("has-selection", !!state);
+  if (city && push && mobile.matches) {          // phone: the list is under the map, so bring it into view
+    clearTimeout(go.scroll);
+    go.scroll = setTimeout(() => {
+      const y = $("#panel").getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 0);
+      scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 650);
+  }
 }
 
 function goCity(key, opts) {
@@ -255,6 +262,7 @@ function setRail(open, { save = true } = {}) {
   document.body.classList.toggle("rail-closed", !open);
   $("#filters-btn").setAttribute("aria-expanded", String(open));
   $("#scrim").hidden = !(open && mobile.matches);
+  document.body.classList.toggle("drawer-open", open && mobile.matches);   // no page scroll behind the drawer
   if (save && !mobile.matches) savePrefs({ rail: open });
 }
 
@@ -316,6 +324,7 @@ function toast(msg) {
 
 // ------------------------------------------------------------------ boot
 async function boot() {
+  new ResizeObserver(([e]) => document.documentElement.style.setProperty("--top-h", `${Math.round(e.target.offsetHeight)}px`)).observe($(".top"));
   setTheme(prefs.theme || "auto");
   document.querySelectorAll("#theme [data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet, b)));
   systemLight.addEventListener("change", () => { if ((prefs.theme || "auto") === "auto") setTheme("auto"); });
