@@ -6,7 +6,9 @@ Used by the GitHub Actions workflow every 6 hours. With --previous, a source tha
 keeps the events it had in the last published copy, so the live site never loses data.
 """
 import argparse
+import hashlib
 import json
+import re
 import logging
 import shutil
 import sys
@@ -44,6 +46,20 @@ def seed_from_previous(url):
         logging.info("no previous registration checks (%s)", e)
 
 
+def stamp_assets(site):
+    """GitHub Pages lets browsers cache files for 10 minutes. Give the CSS and every JS module a ?v=<content hash>
+    so a phone that opens the site right after a deploy gets the new files, never a mix of old and new."""
+    files = sorted([site / "index.html", site / "styles.css", *(site / "js").glob("*.js")])
+    v = hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
+    html = (site / "index.html").read_text(encoding="utf-8")
+    html = html.replace('href="styles.css"', f'href="styles.css?v={v}"').replace('src="js/app.js"', f'src="js/app.js?v={v}"')
+    (site / "index.html").write_text(html, encoding="utf-8")
+    for js in (site / "js").glob("*.js"):
+        code = js.read_text(encoding="utf-8")
+        js.write_text(re.sub(r'(from\s+"\./[\w-]+\.js)"', rf'\1?v={v}"', code), encoding="utf-8")
+    logging.info("assets stamped ?v=%s", v)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--previous", help="URL of the currently published data/events.json")
@@ -66,6 +82,7 @@ def main():
     (SITE / "data" / "events.json").write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if store_mod.REG_CACHE.exists():
         shutil.copy(store_mod.REG_CACHE, SITE / "data" / "regstatus.json")
+    stamp_assets(SITE)
     (SITE / ".nojekyll").write_text("", encoding="utf-8")     # serve files as they are
     logging.info("built %s: %d events, failed sources: %s", SITE, len(snap["events"]), failed or "none")
 

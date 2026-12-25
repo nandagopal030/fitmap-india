@@ -163,7 +163,9 @@ function apply() {
   if (!clubsMode) drawTimeline();
   const states = new Set(filtered.map((e) => e.state).filter(Boolean)).size;
   const n = clubsMode ? filtered.length : filtered.filter((e) => e.date).length;
-  $("#count").innerHTML = `<b>${n.toLocaleString("en-IN")}</b> ${clubsMode ? "clubs" : "events"} · <b>${countCities(filtered)}</b> cities · <b>${states}</b> states`;
+  // the count shortens itself to fit (CSS container query): states drop first, then cities
+  $("#count").innerHTML = `<b>${n.toLocaleString("en-IN")}</b> ${clubsMode ? "clubs" : "events"}<span class="c-city"> · <b>${countCities(filtered)}</b> cities</span><span class="c-state"> · <b>${states}</b> states</span>`;
+  $("#rail-done").textContent = `Show ${n.toLocaleString("en-IN")} ${clubsMode ? (n === 1 ? "club" : "clubs") : (n === 1 ? "event" : "events")}`;
   renderCurrent();
 }
 
@@ -256,14 +258,15 @@ function nextRefresh() {
 }
 
 // ------------------------------------------------------------------ dropdown, filter drawer, near me
-const mobile = matchMedia("(max-width: 980px)");
+const mobile = matchMedia("(max-width: 980px)");        // stacked phone layout
+const drawer = matchMedia("(max-width: 1279px)");       // filters slide in over the page instead of taking a column
 
 function setRail(open, { save = true } = {}) {
   document.body.classList.toggle("rail-closed", !open);
   $("#filters-btn").setAttribute("aria-expanded", String(open));
-  $("#scrim").hidden = !(open && mobile.matches);
-  document.body.classList.toggle("drawer-open", open && mobile.matches);   // no page scroll behind the drawer
-  if (save && !mobile.matches) savePrefs({ rail: open });
+  $("#scrim").hidden = !(open && drawer.matches);
+  document.body.classList.toggle("drawer-open", open && drawer.matches);   // no page scroll behind the drawer
+  if (save && !drawer.matches) savePrefs({ rail: open });
 }
 
 function setSourcesMenu(open) {
@@ -328,10 +331,11 @@ async function boot() {
   setTheme(prefs.theme || "auto");
   document.querySelectorAll("#theme [data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet, b)));
   systemLight.addEventListener("change", () => { if ((prefs.theme || "auto") === "auto") setTheme("auto"); });
-  setRail(mobile.matches ? false : prefs.rail !== false, { save: false });
-  mobile.addEventListener("change", () => setRail(!mobile.matches && prefs.rail !== false, { save: false }));
+  setRail(drawer.matches ? false : prefs.rail !== false, { save: false });
+  drawer.addEventListener("change", () => setRail(!drawer.matches && prefs.rail !== false, { save: false }));
   $("#filters-btn").addEventListener("click", () => setRail(document.body.classList.contains("rail-closed")));
   $("#rail-close").addEventListener("click", () => setRail(false));
+  $("#rail-done").addEventListener("click", () => setRail(false));
   $("#scrim").addEventListener("click", () => setRail(false));
   $("#sources-btn").addEventListener("click", (e) => { e.stopPropagation(); setSourcesMenu($("#sources-menu").hidden); });
   document.addEventListener("click", (e) => { if (!e.target.closest("#sources-dd")) setSourcesMenu(false); });
