@@ -7,13 +7,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import clubs_directory
+from . import clubs_directory, regstatus
 from .geo import norm
 from .sources import ALL
 
 log = logging.getLogger("fitmap")
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "events-cache.json"
+REG_CACHE = ROOT / "data" / "regstatus-cache.json"
 REFRESH_SECONDS = 6 * 3600          # the running calendar itself updates every 8 h
 
 
@@ -22,12 +23,19 @@ class Store:
         self._lock = threading.Lock()
         self._refreshing = threading.Lock()
         self._per_source = self._load()
+        self._reg = self._load_reg()
         self._snapshot = self._merge()
 
     # ---------------------------------------------------------------- disk
     def _load(self):
         try:
             return json.loads(CACHE.read_text(encoding="utf-8")).get("sources", {})
+        except (OSError, ValueError):
+            return {}
+
+    def _load_reg(self):
+        try:
+            return json.loads(REG_CACHE.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return {}
 
@@ -59,6 +67,16 @@ class Store:
                     self._per_source[src.NAME] = entry
                     self._snapshot = self._merge()
                     self._save()
+            try:                                          # then: is registration still open? (cached per page)
+                reg = regstatus.update(self._snapshot["events"], self._reg)
+                with self._lock:
+                    self._reg = reg
+                    self._snapshot = self._merge()
+                tmp = REG_CACHE.with_suffix(".tmp")
+                tmp.write_text(json.dumps(reg), encoding="utf-8")
+                os.replace(tmp, REG_CACHE)
+            except Exception as e:                        # never let this break the event data
+                log.warning("registration check failed: %s", e)
             return True
         finally:
             self._refreshing.release()
@@ -89,6 +107,7 @@ class Store:
                 by_slot.setdefault(slot, []).append(words)
                 events.append(e)
         events.sort(key=lambda e: (e["date"] is None, e["date"] or "", e["name"]))
+        events = regstatus.apply(events, getattr(self, "_reg", {}))
         sources = []
         for src in ALL:
             s = self._per_source.get(src.NAME, {})

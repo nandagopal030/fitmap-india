@@ -97,23 +97,33 @@ export function card(e) {
   const hide = new Set(["brm", ...(e.distances.length ? ["marathon", "half", "10k", "5k"] : [])]);   // distances already say it
   const tags = e.tags.filter((t) => TAG[t] && !hide.has(t)).map((t) => `<span class="tag t-${t}">${esc(TAG[t].label)}</span>`).join("");
   const where = [e.area && e.area !== e.city ? e.area : "", e.city, e.state].filter(Boolean).join(", ");
-  const regLabel = e.source === "audax" && !/event-e-/.test(e.url) ? "AIR calendar ↗" : "Register / details ↗";
-  return `<article class="card" data-id="${esc(e.id)}">
+  const closed = e.reg?.status === "closed", closing = e.reg?.status === "closing";
+  const regLabel = closed ? "Event page ↗" : e.source === "audax" && !/event-e-/.test(e.url) ? "AIR calendar ↗" : "Register / details ↗";
+  const checked = e.reg ? ` · checked ${new Date(e.reg.checked).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : "";
+  const reg = closed
+    ? `<div class="reg closed" title="${esc(e.reg.why + checked)}"><span aria-hidden="true">●</span> Registration closed</div>`
+    : closing
+      ? `<div class="reg closing" title="${esc(e.reg.why + checked)}"><span aria-hidden="true">●</span> Registration closes ${esc(fmtShort(e.reg.until))}</div>`
+      : "";
+  return `<article class="card${closed ? " is-closed" : ""}" data-id="${esc(e.id)}">
     ${dateTile}
     <div class="info">
       <div class="title"><span class="sport s-${e.sport}" title="${esc(sp.label)}">${sp.icon}</span><h5>${esc(e.name)}</h5></div>
+      ${reg}
       <div class="meta">${esc(where || "Location TBA")}${e.date ? ` · <span class="rel">${relDay(e.date)}</span>` : e.dateText ? ` · ${esc(e.dateText)}` : ""}</div>
       ${e.distances.length ? `<div class="dist">${e.distances.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${e.organiser ? `<div class="org">by ${esc(e.organiser)}</div>` : ""}
       <div class="actions">
-        <a class="btn primary" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${regLabel}</a>
+        <a class="btn ${closed ? "ghost" : "primary"}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${regLabel}</a>
         ${e.date ? `<button class="btn ghost ics" data-ics="${esc(e.id)}" title="Add to your calendar (.ics)">＋ Calendar</button>` : ""}
       </div>
       <div class="src">${esc(e.note || "")}${e.note ? " · " : ""}via ${esc(sourceName(e.source))}</div>
     </div>
   </article>`;
 }
+
+const fmtShort = (iso) => (iso ? parseISO(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "soon");
 
 const sourceName = (s) => ({
   marathonindia: "Marathon India calendar", audax: "Audax India Randonneurs", aims: "AIMS certified races",

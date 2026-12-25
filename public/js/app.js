@@ -9,7 +9,7 @@ const $ = (s) => document.querySelector(s);
 const PREFS = "fitmap-prefs-v1";
 
 const prefs = JSON.parse(localStorage.getItem(PREFS) || "{}");
-const filter = { sports: new Set(), tags: new Set(), when: prefs.when || "all", month: null, tba: !!prefs.tba, q: "" };
+const filter = { sports: new Set(), tags: new Set(), when: prefs.when || "all", month: null, tba: !!prefs.tba, hideClosed: !!prefs.hideClosed, q: "" };
 const view = { state: null, city: null, cityName: null };
 let snapshot = { events: [], sources: [], clubs: [] };
 let filtered = [], cities = [];
@@ -22,12 +22,33 @@ const map = createMap($("#map"), $("#tooltip"), {
 });
 
 // ------------------------------------------------------------------ theme + mode
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  $("#theme").textContent = t === "dark" ? "☀️" : "🌙";
-  $("#theme").title = t === "dark" ? "Light theme" : "Dark theme";
-  savePrefs({ theme: t });
-  map.refreshColours();
+// pref is "light" | "dark" | "auto" (follow the device). The switch shows the pref; the page wears the resolved theme.
+const systemLight = matchMedia("(prefers-color-scheme: light)");
+const resolveTheme = (pref) => (pref === "auto" ? (systemLight.matches ? "light" : "dark") : pref);
+
+function setTheme(pref, origin) {
+  const next = resolveTheme(pref);
+  document.querySelectorAll("#theme [data-theme-set]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themeSet === pref)));
+  $("#theme").dataset.pref = pref;
+  savePrefs({ theme: pref });
+  const root = document.documentElement;
+  if (root.dataset.theme === next) return;
+  const swap = () => { root.dataset.theme = next; map.refreshColours(); };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || calm || !origin) {
+    root.classList.add("theme-fade");             // colours cross-fade instead of snapping
+    swap();
+    setTimeout(() => root.classList.remove("theme-fade"), 450);
+    return;
+  }
+  // circular reveal that grows out of the button that was clicked
+  const r = origin.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(swap).ready.then(() => {
+    root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)", pseudoElement: "::view-transition-new(root)" });
+  });
 }
 function setMapMode(m) {
   document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
@@ -49,8 +70,12 @@ function buildFilters() {
   }));
   $("#tba").checked = filter.tba;
   $("#tba").addEventListener("change", (e) => { filter.tba = e.target.checked; savePrefs({ tba: filter.tba }); apply(); });
+  $("#hide-closed").checked = filter.hideClosed;
+  $("#hide-closed").addEventListener("change", (e) => { filter.hideClosed = e.target.checked; savePrefs({ hideClosed: filter.hideClosed }); apply(); });
   $("#clear").addEventListener("click", () => {
-    filter.sports.clear(); filter.tags.clear(); filter.month = null; filter.q = ""; $("#q").value = ""; apply();
+    filter.sports.clear(); filter.tags.clear(); filter.month = null; filter.q = ""; $("#q").value = "";
+    filter.when = "all"; filter.tba = false; filter.hideClosed = false; $("#tba").checked = false; $("#hide-closed").checked = false;
+    savePrefs({ when: "all", tba: false, hideClosed: false }); apply();
   });
   $("#q").addEventListener("input", debounce((e) => { filter.q = e.target.value; apply(); }, 180));
   $("#q").addEventListener("keydown", (e) => {
@@ -92,7 +117,11 @@ function updateFilterCounts() {
   });
   document.querySelectorAll("#when button").forEach((b) =>
     b.setAttribute("aria-pressed", String(!filter.month && b.dataset.when === filter.when)));
-  $("#clear").hidden = !(filter.sports.size || filter.tags.size || filter.month || filter.q);
+  const active = filter.sports.size + (layer === "clubs" ? 0 : filter.tags.size + (filter.month ? 1 : 0) + (filter.when !== "all" ? 1 : 0) + (filter.tba ? 1 : 0) + (filter.hideClosed ? 1 : 0));
+  $("#filter-badge").textContent = active;
+  $("#filter-badge").hidden = !active;
+  $("#filters-btn").classList.toggle("has-active", !!active);
+  $("#clear").hidden = !(active || filter.q);
 }
 
 // ------------------------------------------------------------------ timeline (events per month, next 12 months)
@@ -108,12 +137,13 @@ function drawTimeline() {
   }
   const data = months.map((k) => ({ k, n: counts.get(k) || 0 }));
   const max = d3.max(data, (d) => d.n) || 1;
-  el.innerHTML = data.map((d) => {
+  el.innerHTML = data.map((d, i) => {
     const [y, m] = d.k.split("-").map(Number);
+    const yearStart = i === 0 || m === 1;
     const h = d.n ? Math.max(6, (d.n / max) * 100) : 2;
-    return `<button class="tl-bar${filter.month === d.k ? " on" : ""}${d.n ? "" : " empty"}" data-month="${d.k}"
+    return `<button class="tl-bar${filter.month === d.k ? " on" : ""}${d.n ? "" : " empty"}${yearStart && i ? " new-year" : ""}" data-month="${d.k}"
       aria-pressed="${filter.month === d.k}" aria-label="${MONTHS[m - 1]} ${y}: ${plural(d.n, "event")}" title="${MONTHS[m - 1]} ${y}: ${plural(d.n, "event")}">
-      <span class="n">${d.n || ""}</span><span class="bar" style="height:${h}%"></span><span class="lbl">${MONTHS[m - 1]}${m === 1 ? `<i>${String(y).slice(2)}</i>` : ""}</span></button>`;
+      <span class="n">${d.n || ""}</span><span class="bar" style="height:${h}%"></span><span class="lbl">${MONTHS[m - 1]}</span><span class="yr">${yearStart ? y : ""}</span></button>`;
   }).join("");
   el.querySelectorAll(".tl-bar").forEach((b) => b.addEventListener("click", () => {
     filter.month = filter.month === b.dataset.month ? null : b.dataset.month;
@@ -124,7 +154,8 @@ function drawTimeline() {
 // ------------------------------------------------------------------ apply filters -> map + panel
 function apply() {
   const clubsMode = layer === "clubs";
-  filtered = clubsMode ? (snapshot.clubs || []).filter(makeClubFilter(filter)) : snapshot.events.filter(makeFilter(filter));
+  filtered = clubsMode ? (snapshot.clubs || []).filter(makeClubFilter(filter))
+    : snapshot.events.filter(makeFilter(filter)).filter((e) => !(filter.hideClosed && e.reg?.status === "closed"));
   cities = groupCities(filtered);
   map.setNoun(clubsMode ? "club" : "event");
   map.setData(cities, countBy(filtered, (e) => e.state));
@@ -197,9 +228,60 @@ function renderSources() {
       <div><b>${s.home ? `<a href="${esc(s.home)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}</b>
       <small>${s.count.toLocaleString("en-IN")} events · ${s.ok === false ? `<span class="err" title="${esc(s.error)}">last fetch failed - showing saved copy</span>` : `updated ${timeAgo(s.fetchedAt)}`}</small></div>
     </li>`).join("");
-  const newest = snapshot.sources.map((s) => s.fetchedAt).filter(Boolean).sort().pop();
+  const newest = snapshot.generatedAt || snapshot.sources.map((s) => s.fetchedAt).filter(Boolean).sort().pop();
+  const bad = snapshot.sources.filter((s) => s.ok === false).length;
   $("#updated").textContent = snapshot.refreshing ? "Refreshing…" : `Updated ${timeAgo(newest)}`;
+  $("#status-dot").className = `status-dot ${bad ? "warn" : "ok"}`;
+  $("#sources-summary").textContent = bad ? `${bad} of ${snapshot.sources.length} using saved copy` : `all ${snapshot.sources.length} working`;
+  $("#auto-note").textContent = isStatic()
+    ? `Updates itself every 6 hours (next around ${nextRefresh()}). No upkeep needed — if a source is down, its last good copy stays up.`
+    : "Running on your computer: sources refresh every 6 hours while the server runs, or tap ⟳.";
   $("#refresh").classList.toggle("spin", !!snapshot.refreshing);
+}
+
+// The hosted copy is rebuilt by GitHub Actions at hh:17 UTC every 6 hours (see .github/workflows/publish.yml).
+function nextRefresh() {
+  const d = new Date(), n = new Date(d);
+  n.setUTCMinutes(17, 0, 0);
+  n.setUTCHours(Math.floor(d.getUTCHours() / 6) * 6);
+  while (n <= d) n.setUTCHours(n.getUTCHours() + 6);
+  return n.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+}
+
+// ------------------------------------------------------------------ dropdown, filter drawer, near me
+const mobile = matchMedia("(max-width: 980px)");
+
+function setRail(open, { save = true } = {}) {
+  document.body.classList.toggle("rail-closed", !open);
+  $("#filters-btn").setAttribute("aria-expanded", String(open));
+  $("#scrim").hidden = !(open && mobile.matches);
+  if (save && !mobile.matches) savePrefs({ rail: open });
+}
+
+function setSourcesMenu(open) {
+  $("#sources-menu").hidden = !open;
+  $("#sources-btn").setAttribute("aria-expanded", String(open));
+}
+
+function nearMe() {
+  if (!navigator.geolocation) return toast("This browser can't share a location");
+  const btn = $("#near-me");
+  btn.classList.add("busy");
+  navigator.geolocation.getCurrentPosition((pos) => {
+    btn.classList.remove("busy");
+    const { latitude: la, longitude: lo } = pos.coords;
+    const rad = Math.PI / 180;
+    const km = (c) => 6371 * 2 * Math.asin(Math.sqrt(Math.sin((c.lat - la) * rad / 2) ** 2 +
+      Math.cos(la * rad) * Math.cos(c.lat * rad) * Math.sin((c.lon - lo) * rad / 2) ** 2));
+    const pool = cities.length ? cities : allPlaces();
+    const best = pool.reduce((a, c) => (km(c) < km(a) ? c : a), pool[0]);
+    if (!best) return toast("Nothing on the map yet");
+    goCity(best.key);
+    toast(`Nearest with ${layer === "clubs" ? "clubs" : "events"}: ${best.city} · ${Math.round(km(best))} km away`);
+  }, (err) => {
+    btn.classList.remove("busy");
+    toast(err.code === 1 ? "Location permission was declined — nothing was shared" : "Couldn't get your location");
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
 }
 
 async function refreshNow() {
@@ -234,8 +316,17 @@ function toast(msg) {
 
 // ------------------------------------------------------------------ boot
 async function boot() {
-  setTheme(prefs.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
-  $("#theme").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  setTheme(prefs.theme || "auto");
+  document.querySelectorAll("#theme [data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet, b)));
+  systemLight.addEventListener("change", () => { if ((prefs.theme || "auto") === "auto") setTheme("auto"); });
+  setRail(mobile.matches ? false : prefs.rail !== false, { save: false });
+  mobile.addEventListener("change", () => setRail(!mobile.matches && prefs.rail !== false, { save: false }));
+  $("#filters-btn").addEventListener("click", () => setRail(document.body.classList.contains("rail-closed")));
+  $("#rail-close").addEventListener("click", () => setRail(false));
+  $("#scrim").addEventListener("click", () => setRail(false));
+  $("#sources-btn").addEventListener("click", (e) => { e.stopPropagation(); setSourcesMenu($("#sources-menu").hidden); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#sources-dd")) setSourcesMenu(false); });
+  $("#near-me").addEventListener("click", nearMe);
   document.querySelectorAll("#mode button").forEach((b) => b.addEventListener("click", () => setMapMode(b.dataset.mode)));
   document.querySelectorAll("#layer button").forEach((b) => b.addEventListener("click", () => setLayer(b.dataset.layer)));
   $("#zoom-in").addEventListener("click", () => map.zoomBy(1.6));
@@ -249,6 +340,7 @@ async function boot() {
     if (ev) download(`${ev.name.replace(/[^\w]+/g, "-").slice(0, 60)}.ics`, icsFor(ev));
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#sources-menu").hidden) return setSourcesMenu(false);
     if (e.key === "Escape" && document.activeElement?.id !== "q") view.city ? go({ state: view.state }) : go({});
     if (e.key === "/" && document.activeElement?.tagName !== "INPUT") { e.preventDefault(); $("#q").focus(); }
   });

@@ -3,3 +3,4 @@ data/events-cache.json
 data/*.tmp
 raw/
 _site/
+data/regstatus-cache.json

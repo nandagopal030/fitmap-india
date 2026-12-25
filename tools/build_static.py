@@ -36,6 +36,12 @@ def seed_from_previous(url):
     cache = {"sources": {s.NAME: {"ok": True, "fetchedAt": 0, "events": per.get(s.NAME, []), "error": ""} for s in ALL}}
     store_mod.CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     logging.info("seeded fallbacks from previous snapshot: %d events", len(snap.get("events", [])))
+    try:                                   # registration checks from last time, so pages aren't re-read every 6 h
+        reg_url = url.rsplit("/", 1)[0] + "/regstatus.json"
+        req = urllib.request.Request(reg_url, headers={"User-Agent": "FitMapIndia-build"})
+        store_mod.REG_CACHE.write_text(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"), encoding="utf-8")
+    except Exception as e:
+        logging.info("no previous registration checks (%s)", e)
 
 
 def main():
@@ -58,6 +64,8 @@ def main():
         shutil.rmtree(SITE)
     shutil.copytree(ROOT / "public", SITE)
     (SITE / "data" / "events.json").write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if store_mod.REG_CACHE.exists():
+        shutil.copy(store_mod.REG_CACHE, SITE / "data" / "regstatus.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")     # serve files as they are
     logging.info("built %s: %d events, failed sources: %s", SITE, len(snap["events"]), failed or "none")
 

@@ -27,7 +27,12 @@ It needs only Python 3.12. No `pip install`, no API keys, no accounts.
 | **Events by month** bars | Click a month to show only that month |
 | **States / Heat** | Switch between a colourful political map and a single-colour map where darker = more events |
 | **＋ Calendar** | Download an `.ics` file for Google, Outlook or Apple calendar |
-| **⟳** | Fetch every source again now. It also refreshes on its own every 6 hours |
+| **⟳** | Fetch every source again now. It also refreshes on its own every 6 hours (local only) |
+| **Filters** button | Show or hide the filter column. The badge counts active filters; on a phone it opens as a drawer |
+| **● Updated … ▾** (top right) | Drop-down list of every live source, whether it worked on the last run, and when the next update is |
+| **☀ / 🖥 / ☾** | Light, match-your-device, or dark theme |
+| **📍** (map corner) | Jump to the nearest city with events. Your browser asks first; the location never leaves your device |
+| **Registration closed / closes …** badges | Read from the organiser's own event page (see below). **Hide closed registrations** filters them out |
 | **Esc** | Go back one level (city → state → India) |
 | **📅 Events / 🤝 Clubs** | Switch the whole map between dated events and the **clubs directory**: local running, cycling, swimming, triathlon, walking and fitness groups you can join. Each club has a **Join / visit** link, and **See their N upcoming events** jumps back to that club's dated events |
 
@@ -166,6 +171,21 @@ The live site is a static copy on **GitHub Pages**, rebuilt by **GitHub Actions*
 1. `tools/build_static.py` fetches every source, exactly like the local server does.
 2. It writes the page plus `data/events.json` into `_site/`.
 3. If a source fails on a run, its events from the previously published site are kept.
+
+4. It then checks the organiser pages of events in the next 60 days for registration status (below).
+
+**Nothing to maintain.** The schedule runs on GitHub's servers whether or not your computer is on. GitHub pauses
+scheduled workflows in repos with no activity for 60 days, so the workflow re-enables itself on every scheduled run.
+The only thing that can need attention is a source changing its own page format: that source then shows a warning in
+the sources drop-down and keeps its last good events until its adapter in `fitmap/sources/` is fixed.
+
+### Registration status
+
+No source lists whether registration is open, so `fitmap/regstatus.py` reads the event's own link: schema.org
+`offers.availability` (SoldOut), a sales end date (`validThrough`) or a dated "Registration closes on …" line, and plain
+"registrations closed / sold out" text when the event's name is nearby. It respects robots.txt, sends one request per
+site at a time, and rechecks a page at most once a day (twice when the race is within two weeks). When the page isn't
+clear, no badge is shown: an event without a badge is "not known", not "open". Hover a badge to see the exact reason.
 
 In the online copy, the ⟳ button is hidden, because the data refreshes on its own schedule. To publish right away, open the repo's **Actions** tab → *Publish FitMap India* → **Run workflow**.
 
